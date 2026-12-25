@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Bootstrap Cards - Comore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" class="yt-body d-flex flex-column min-vh-100">
+  <header class="yt-header sticky-top border-bottom">
+    <div class="container-fluid px-3 px-md-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a class="yt-brand-link" href="index.html">
+        <img src="logo.png" alt="My Logo" class="yt-logo-img" onerror="this.replaceWith(Object.assign(document.createElement('span'), {className:'fw-bold text-white fs-5', textContent:'▶ Studio'}));">
+      </a>
+      <nav class="d-flex flex-wrap align-items-center gap-1 gap-sm-2" aria-label="Primary">
+        <a class="yt-nav-link" href="index.html">Home</a>
+        <a class="yt-nav-link" href="profile.html">Profile</a>
+        <a class="yt-nav-link active" href="comore.html">Comore</a>
+        <button type="button" class="yt-theme-btn" id="themeToggle" aria-pressed="false">🌙 Dark</button>
+      </nav>
+    </div>
+
+    <div class="yt-chip-rail container-fluid px-3 px-md-4 pb-2 d-flex flex-nowrap overflow-auto gap-2" id="chipRail">
+      <button type="button" class="yt-chip active" data-filter="all">All</button>
+      <button type="button" class="yt-chip" data-filter="music">Music</button>
+      <button type="button" class="yt-chip" data-filter="design">Design</button>
+      <button type="button" class="yt-chip" data-filter="testing">Testing</button>
+    </div>
+  </header>
+
+  <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+    <div class="yt-feed-container">
+      <div class="row g-3 g-md-4">
+        <div class="col-12 col-md-6 col-lg-4" data-category="music">
+          <article class="card h-100 yt-card yt-card-cobalt">
+            <div class="yt-thumb-wrap">
+              <img src="https://picsum.photos/seed/yt1/640/360" class="card-img-top img-fluid" alt="Neon synthwave stage lighting">
+              <div class="yt-thumb-overlay"><span class="yt-play-pill">▶ Mix</span></div>
+              <span class="yt-badge">Mix</span>
+            </div>
+            <div class="card-body d-flex gap-3 align-items-start">
+              <img src="https://picsum.photos/seed/av1/48/48" class="yt-avatar rounded-circle" alt="Channel avatar">
+              <div><h2 class="h6 card-title mb-1">Mix - J-Pop & Synth</h2><p class="card-text small mb-0">Playlist · Updated daily</p></div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-category="design">
+          <article class="card h-100 yt-card yt-card-crimson">
+            <div class="yt-thumb-wrap">
+              <img src="https://picsum.photos/seed/yt2/640/360" class="card-img-top img-fluid" alt="Studio editing desk with monitors">
+              <div class="yt-thumb-overlay"><span class="yt-play-pill">▶ Watch</span></div>
+              <span class="yt-badge">12:40</span>
+            </div>
+            <div class="card-body d-flex gap-3 align-items-start">
+              <img src="https://picsum.photos/seed/av2/48/48" class="yt-avatar rounded-circle" alt="Creator avatar">
+              <div><h2 class="h6 card-title mb-1">Responsive Grid Breakdown</h2><p class="card-text small mb-0">Dev Studio · 472K views</p></div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-category="testing">
+          <article class="card h-100 yt-card yt-card-emerald">
+            <div class="yt-thumb-wrap">
+              <img src="https://picsum.photos/seed/yt3/640/360" class="card-img-top img-fluid" alt="Clouds over coastal horizon at dusk">
+              <div class="yt-thumb-overlay"><span class="yt-play-pill">▶ Mix</span></div>
+              <span class="yt-badge">Mix</span>
+            </div>
+            <div class="card-body d-flex gap-3 align-items-start">
+              <img src="https://picsum.photos/seed/av3/48/48" class="yt-avatar rounded-circle" alt="Radio avatar">
+              <div><h2 class="h6 card-title mb-1">Mix - Late Night Acoustic</h2><p class="card-text small mb-0">Playlist · Lo-fi & vocals</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="yt-footer mt-auto py-4 px-3 px-md-4">
+    <div class="yt-footer-inner">
+      <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+        <div>
+          <div class="yt-footer-title small text-uppercase">MY BIODATA</div>
+          <div class="small yt-muted">Muhammad Syahmi Hakimi • Politeknik METrO Kuala Lumpur</div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="yt-footer-link" href="index.html">Home</a>
+          <a class="yt-footer-link" href="profile.html">Profile</a>
+          <a class="yt-footer-link" href="comore.html">Comore</a>
+          <a class="yt-top-btn" href="#top">↑ Top</a>
+        </div>
+      </div>
+      <hr class="yt-footer-divider">
+      <div class="text-center small yt-muted">© 2026 Muhammad Syahmi Hakimi. Built with HTML, CSS & JavaScript.</div>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem('yt-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function applyTheme(mode) {
+      rootEl.setAttribute('data-theme', mode);
+      localStorage.setItem('yt-theme', mode);
+      themeToggle.textContent = mode === 'dark' ? '🌸 Pastel' : '🌙 Dark';
+      themeToggle.setAttribute('aria-pressed', String(mode === 'dark'));
+    }
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const chips = document.querySelectorAll('#chipRail .yt-chip');
+    const cards = document.querySelectorAll('[data-category]');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        cards.forEach((col) => {
+          col.style.display = (filter === 'all' || col.dataset.category === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

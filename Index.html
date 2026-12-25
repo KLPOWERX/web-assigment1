@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Web Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" class="yt-body d-flex flex-column min-vh-100">
+  <div class="yt-snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <header class="yt-header sticky-top border-bottom">
+    <div class="container-fluid px-3 px-md-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a class="yt-brand-link" href="index.html">
+        <img src="logo.png" alt="My Logo" class="yt-logo-img" onerror="this.replaceWith(Object.assign(document.createElement('span'), {className:'fw-bold text-white fs-5', textContent:'▶ Studio'}));">
+      </a>
+      <nav class="d-flex flex-wrap align-items-center gap-1 gap-sm-2" aria-label="Primary">
+        <a class="yt-nav-link active" href="index.html">Home</a>
+        <a class="yt-nav-link" href="profile.html">Profile</a>
+        <a class="yt-nav-link" href="comore.html">Comore</a>
+        <button type="button" class="yt-theme-btn" id="themeToggle" aria-pressed="false">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container py-4 px-3 px-md-4 flex-grow-1">
+    <section class="yt-panel mx-auto" style="max-width: 820px;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <span class="badge text-bg-danger px-3 py-2">Featured Drop</span>
+        <span class="small yt-muted">Golden Hour · 472K views</span>
+      </div>
+
+      <h1 class="h2 fw-bold text-white mb-4">My First Web Page</h1>
+
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+          <div class="yt-stat-card h-100 d-flex flex-column justify-content-center">
+            <div class="small yt-muted mb-1">Name</div>
+            <div class="fw-bold text-white lh-sm">Muhammad Syahmi Hakimi bin Mohd Nor Zaidi</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="yt-stat-card h-100 d-flex flex-column justify-content-center">
+            <div class="small yt-muted mb-1">Age</div>
+            <div class="fw-bold text-white fs-5">18</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="yt-stat-card h-100 d-flex flex-column justify-content-center">
+            <div class="small yt-muted mb-1">Relationship</div>
+            <div class="fw-bold text-white fs-5">Single</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="yt-muted mb-4">
+        My favorite hobby is photography, especially capturing street scenes and natural light during golden hour.
+      </p>
+
+      <h2 class="h6 text-uppercase yt-muted mb-2">Core Web Technologies</h2>
+      <ul class="yt-pill-list mb-4">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+
+      <div class="yt-thumb-wrap yt-media-wrap mb-4" id="catThumb" role="button" tabindex="0" aria-label="Enlarge cat photo">
+        <img src="https://placekitten.com/200/300" alt="A curious kitten sitting upright and looking toward the camera" class="yt-media-img" id="catImg">
+        <div class="yt-thumb-overlay">
+          <span class="yt-play-pill">▶ Preview</span>
+        </div>
+        <span class="yt-badge">0:37</span>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 pt-1">
+        <a class="yt-cta-btn" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Visit Google</a>
+        <button type="button" class="yt-like-btn" id="likeBtn" aria-pressed="false">♡ Like <span id="likeCount">128</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yt-footer mt-auto py-4 px-3 px-md-4">
+    <div class="yt-footer-inner">
+      <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+        <div>
+          <div class="yt-footer-title small text-uppercase">MY BIODATA</div>
+          <div class="small yt-muted">Muhammad Syahmi Hakimi • Politeknik METrO Kuala Lumpur</div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="yt-footer-link" href="index.html">Home</a>
+          <a class="yt-footer-link" href="profile.html">Profile</a>
+          <a class="yt-footer-link" href="comore.html">Comore</a>
+          <a class="yt-top-btn" href="#top">↑ Top</a>
+        </div>
+      </div>
+      <hr class="yt-footer-divider">
+      <div class="text-center small yt-muted">
+        © 2026 Muhammad Syahmi Hakimi. Built with HTML, CSS & JavaScript.
+      </div>
+    </div>
+  </footer>
+
+  <div class="yt-lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="yt-lightbox-close" id="lightboxClose" aria-label="Close enlarged photo">×</button>
+    <img src="" alt="" class="yt-lightbox-img" id="lightboxImg">
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem('yt-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function applyTheme(mode) {
+      rootEl.setAttribute('data-theme', mode);
+      localStorage.setItem('yt-theme', mode);
+      themeToggle.textContent = mode === 'dark' ? '🌸 Pastel' : '🌙 Dark';
+      themeToggle.setAttribute('aria-pressed', String(mode === 'dark'));
+    }
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCount = document.getElementById('likeCount');
+    let count = 128;
+    likeBtn.addEventListener('click', () => {
+      const liked = likeBtn.classList.toggle('liked');
+      likeBtn.setAttribute('aria-pressed', String(liked));
+      count += liked ? 1 : -1;
+      likeCount.textContent = count;
+      likeBtn.firstChild.textContent = liked ? '♥ Liked ' : '♡ Like ';
+    });
+
+    const catThumb = document.getElementById('catThumb');
+    const catImg = document.getElementById('catImg');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    function openLightbox() {
+      lightboxImg.src = catImg.currentSrc || catImg.src;
+      lightboxImg.alt = catImg.alt;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+    catThumb.addEventListener('click', openLightbox);
+    catThumb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); } });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+
+    const snowLayer = document.getElementById('snowLayer');
+    const flakeCount = window.innerWidth < 600 ? 22 : 42;
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'yt-snowflake';
+      const size = (Math.random() * 4 + 2.5).toFixed(1);
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      flake.style.animationDuration = `${(Math.random() * 6 + 6).toFixed(2)}s`;
+      flake.style.animationDelay = `-${(Math.random() * 8).toFixed(2)}s`;
+      flake.style.setProperty('--drift', `${(Math.random() * 80 - 40).toFixed(0)}px`);
+      snowLayer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
